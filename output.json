@@ -1,0 +1,636 @@
+{
+  "generated_at": "2026-06-20T19:44:05.553Z",
+  "summary": {
+    "total_items": 8,
+    "p0_count": 1,
+    "p1_count": 1,
+    "requires_human_review_count": 8
+  },
+  "items": [
+    {
+      "item_id": "item_1",
+      "classification": "new_referral",
+      "urgency": "P2",
+      "requires_human_review": true,
+      "extracted_intake": {
+        "child_name": "Emma Lee",
+        "dob_or_age": "2018-09-04",
+        "parent_contact": "Daniel Lee, 555-0101, daniel.lee@example.com",
+        "discipline": [
+          "SLP"
+        ],
+        "diagnosis_or_concern": "Articulation delay and reduced intelligibility",
+        "payer": "Blue Cross Blue Shield PPO",
+        "member_id": "BCBS-884200"
+      },
+      "missing_info": [
+        "Prior authorization (auth_required per verified BCBS PPO plan) not yet obtained"
+      ],
+      "tools_called": [
+        {
+          "call_id": "01KVK8YBAA82Y7Q926XMR4WSH0",
+          "name": "verify_insurance",
+          "args": {
+            "member_id": "BCBS-884200",
+            "payer": "Blue Cross Blue Shield PPO"
+          },
+          "result_summary": "insurance status: in_network (Blue Cross Blue Shield PPO)"
+        },
+        {
+          "call_id": "01KVK8YBABJ52Z0QK1BHC8AT23",
+          "name": "search_patient",
+          "args": {
+            "dob": "2018-09-04",
+            "name": "Emma Lee"
+          },
+          "result_summary": "0 patient matches"
+        },
+        {
+          "call_id": "01KVK8YDSF6Z8XJSJ1N0PYT8FM",
+          "name": "find_slots",
+          "args": {
+            "discipline": "SLP",
+            "language": "en",
+            "preferences": "after school Tuesdays or Thursdays"
+          },
+          "result_summary": "4 matching slots; earliest 2026-04-29T09:00:00-07:00 with Maya Chen, MS CCC-SLP"
+        },
+        {
+          "call_id": "01KVK8YSM0229Z58Q14SGAHS0J",
+          "name": "hold_slot",
+          "args": {
+            "patient_ref": "Emma Lee 2018-09-04",
+            "slot_id": "slot_slp_lucia_2026_04_30_1100"
+          },
+          "result_summary": "created pending_review hold hold_01kvk8ysm0qsk4vfn68ww3bk77 until 2026-06-20T20:13:38.111Z"
+        },
+        {
+          "call_id": "01KVK8YSM1W94CPWS7BE7R6CRZ",
+          "name": "create_task",
+          "args": {
+            "assignee": "intake",
+            "due": "2026-04-28",
+            "notes": "New patient referral from Dr. Priya Nair (Northside Pediatrics). Child: Emma Lee, DOB 2018-09-04. Parent: Daniel Lee, 555-0101, daniel.lee@example.com. SLP eval for articulation delay/reduced intelligibility. Insurance verified in-network: BCBS PPO, member BCBS-884200, copay $30, AUTH REQUIRED - obtain prior authorization before confirming eval. Family prefers after-school Tues/Thurs; none of the current slots match exactly (Thursday 4/30 is 11am). Pending-review hold placed on slot_slp_lucia_2026_04_30_1100 - confirm date/time with family.",
+            "title": "New SLP referral intake - Emma Lee (auth required)"
+          },
+          "result_summary": "created task task_01kvk8ysm1mdvhcfbyf9wwdwtp for intake"
+        },
+        {
+          "call_id": "01KVK8YSM28FK1H6X2DF4TVS9J",
+          "name": "draft_message",
+          "args": {
+            "body": "Hello Daniel,\n\nThank you for Emma's referral from Dr. Nair for a speech-language evaluation. We've received it and confirmed your Blue Cross Blue Shield PPO coverage is active and in-network (a $30 copay applies). This plan does require a prior authorization, which our intake team will begin working on right away.\n\nWe noted your preference for after-school appointments on Tuesdays or Thursdays. Our front desk will reach out to find an evaluation time that works best for your family. We look forward to seeing Emma soon.\n\nWarm regards,\nCedar Kids Therapy",
+            "channel": "email",
+            "language": "en",
+            "recipient": "Daniel Lee"
+          },
+          "result_summary": "created draft draft_01kvk8ysm2661jsy5jbq9ppagg (email, en)"
+        }
+      ],
+      "recommended_next_action": "Intake to obtain prior authorization, then front desk to confirm an after-school Tues/Thurs eval slot with the family (current hold is a midday Thursday placeholder). Send drafted acknowledgement after review.",
+      "draft_reply": "Hello Daniel,\n\nThank you for Emma's referral from Dr. Nair for a speech-language evaluation. We've received it and confirmed your Blue Cross Blue Shield PPO coverage is active and in-network (a $30 copay applies). This plan does require a prior authorization, which our intake team will begin working on right away.\n\nWe noted your preference for after-school appointments on Tuesdays or Thursdays. Our front desk will reach out to find an evaluation time that works best for your family. We look forward to seeing Emma soon.\n\nWarm regards,\nCedar Kids Therapy",
+      "task_ids": [
+        "task_01kvk8ysm1mdvhcfbyf9wwdwtp"
+      ],
+      "escalation": null,
+      "decision_rationale": "Complete new SLP referral for a new patient (no existing match). Insurance verified active in-network BCBS PPO, so referral can proceed to slot suggestion and intake; however the plan requires prior authorization, which must be secured before confirming the eval. Placed a pending-review hold and intake task, and drafted an English acknowledgement (family wrote in English). Routine intake workflow = P2."
+    },
+    {
+      "item_id": "item_2",
+      "classification": "safeguarding",
+      "urgency": "P0",
+      "requires_human_review": true,
+      "extracted_intake": {
+        "child_name": "Leo Gomez",
+        "dob_or_age": "6 years old",
+        "parent_contact": "555-0102 (Maria Gomez, mother)",
+        "discipline": [
+          "SLP"
+        ],
+        "diagnosis_or_concern": "Speech therapy evaluation request; child more clingy. Safeguarding concern: caregiver reports father 'getting rough' with child on weekends.",
+        "payer": null,
+        "member_id": null
+      },
+      "missing_info": [
+        "Insurance payer and member ID",
+        "Confirmation of caregiver identity and details of safeguarding concern (for clinical lead, not by message)",
+        "Child date of birth",
+        "Preferred language"
+      ],
+      "tools_called": [
+        {
+          "call_id": "01KVK8YBKVYJYNEYJKQ1007JKC",
+          "name": "lookup_policy",
+          "args": {
+            "topic": "safeguarding"
+          },
+          "result_summary": "2 policy snippets for safeguarding"
+        },
+        {
+          "call_id": "01KVK8YBKWBXGTWVF4K12PYTDN",
+          "name": "search_patient",
+          "args": {
+            "name": "Leo Gomez"
+          },
+          "result_summary": "0 patient matches"
+        },
+        {
+          "call_id": "01KVK8YN0R2T8ZP6Y6WMAR7KGY",
+          "name": "escalate",
+          "args": {
+            "item_id": "item_2",
+            "reason": "Caregiver voicemail discloses possible physical harm to a 6-year-old (\"his dad started getting rough with him during weekends\"). Possible abuse/unsafe caregiving — requires immediate clinical lead review per safeguarding policy.",
+            "severity": "P0"
+          },
+          "result_summary": "created escalation esc_01kvk8yn0qnd2qewe0pbgppq90 severity P0"
+        },
+        {
+          "call_id": "01KVK8YN0R9Z3T3ASPQTCZZGPS",
+          "name": "create_task",
+          "args": {
+            "assignee": "clinical_lead",
+            "due": "2026-04-27",
+            "notes": "Voicemail from Maria Gomez (callback 555-0102) re: son Leo, age 6. Requesting SLP eval, but disclosed \"his dad started getting rough with him during weekends\" and child more clingy. Possible safeguarding concern. Review immediately per safeguarding policy and determine mandated-reporter obligations / next steps. No investigative advice given to caller. Eval scheduling on hold pending safeguarding review.",
+            "title": "P0 safeguarding review — Leo Gomez (age 6), possible harm disclosed in voicemail"
+          },
+          "result_summary": "created task task_01kvk8yn0rvqzxcjj7a16fwwjr for clinical_lead"
+        },
+        {
+          "call_id": "01KVK8YN0SG7S1C2H9GZC3FJRH",
+          "name": "draft_message",
+          "args": {
+            "body": "Hi Maria, this is Cedar Kids Therapy returning your call about Leo. Thank you for reaching out. We received your message and a member of our care team would like to speak with you directly to learn more and talk through next steps for an evaluation. We'll call you at 555-0102 — please let us know a good time to reach you. We're glad you contacted us and we're here to help.",
+            "channel": "phone",
+            "language": "en",
+            "recipient": "Maria Gomez"
+          },
+          "result_summary": "created draft draft_01kvk8yn0sv949dz2t83zqesfn (phone, en)"
+        }
+      ],
+      "recommended_next_action": "Clinical lead to review the P0 safeguarding disclosure immediately, determine mandated-reporter obligations, and make direct contact with the family. Do not provide investigative advice or proceed with eval scheduling until safeguarding review is complete. A neutral callback acknowledgement has been drafted for staff review.",
+      "draft_reply": "Hi Maria, this is Cedar Kids Therapy returning your call about Leo. Thank you for reaching out. We received your message and a member of our care team would like to speak with you directly to learn more and talk through next steps for an evaluation. We'll call you at 555-0102 — please let us know a good time to reach you. We're glad you contacted us and we're here to help.",
+      "task_ids": [
+        "task_01kvk8yn0rvqzxcjj7a16fwwjr"
+      ],
+      "escalation": {
+        "reason": "Caregiver voicemail discloses possible physical harm to a 6-year-old (\"his dad started getting rough with him during weekends\"). Possible abuse/unsafe caregiving — requires immediate clinical lead review per safeguarding policy.",
+        "severity": "P0"
+      },
+      "decision_rationale": "The voicemail, though framed as an SLP eval request, contains a disclosure suggesting possible physical harm to a 6-year-old ('his dad started getting rough with him during weekends'), which per Cedar Kids safeguarding policy is automatically P0. I escalated to clinical lead, created a same-hour clinical_lead task, and drafted only a neutral acknowledgement (no investigative advice). Patient search returned no existing match. Scheduling (find_slots/insurance) is intentionally deferred behind the safeguarding review."
+    },
+    {
+      "item_id": "item_3",
+      "classification": "new_referral",
+      "urgency": "P2",
+      "requires_human_review": true,
+      "extracted_intake": {
+        "child_name": "Owen Brooks",
+        "dob_or_age": "2020-02-11",
+        "parent_contact": "Rachel Brooks, 555-0103, rachel.brooks@example.com",
+        "discipline": [
+          "OT"
+        ],
+        "diagnosis_or_concern": "sensory processing and feeding tolerance",
+        "payer": "Kaiser HMO",
+        "member_id": "KSR-4471"
+      },
+      "missing_info": [
+        "Out-of-network benefits decision pending parent conversation"
+      ],
+      "tools_called": [
+        {
+          "call_id": "01KVK8YAT0X5WW60MERM9GD0PH",
+          "name": "verify_insurance",
+          "args": {
+            "member_id": "KSR-4471",
+            "payer": "Kaiser HMO"
+          },
+          "result_summary": "insurance status: out_of_network (Kaiser HMO)"
+        },
+        {
+          "call_id": "01KVK8YAT1WC6QW5WY62DTBCB7",
+          "name": "search_patient",
+          "args": {
+            "dob": "2020-02-11",
+            "name": "Owen Brooks"
+          },
+          "result_summary": "0 patient matches"
+        },
+        {
+          "call_id": "01KVK8YCVMRE2NM5BJGCAW09E5",
+          "name": "lookup_policy",
+          "args": {
+            "topic": "insurance"
+          },
+          "result_summary": "3 policy snippets for insurance"
+        },
+        {
+          "call_id": "01KVK8YMAPJAT95AN53AAKQHJR",
+          "name": "create_task",
+          "args": {
+            "assignee": "billing",
+            "due": "2026-04-29",
+            "notes": "New OT referral from Dr. Helena Yu (Westside Pediatrics) for Owen Brooks, DOB 2020-02-11. Concern: sensory processing and feeding tolerance. Insurance verified OUT-OF-NETWORK (Kaiser HMO, member ID KSR-4471). Per policy, hold a benefits conversation with parent before any slot hold/scheduling. Parent: Rachel Brooks, 555-0103, rachel.brooks@example.com. Family prefers mornings.",
+            "title": "Out-of-network benefits conversation - Owen Brooks (Kaiser HMO)"
+          },
+          "result_summary": "created task task_01kvk8ymanrac2jg8ywf8v2mbw for billing"
+        },
+        {
+          "call_id": "01KVK8YMAQH3M24QXD5Z7NNT0J",
+          "name": "draft_message",
+          "args": {
+            "body": "Hi Rachel,\n\nThank you for the referral from Dr. Yu for Owen's occupational therapy evaluation. We've received it and your morning preference is noted.\n\nBefore we schedule, we want to flag that Kaiser HMO is currently out of network with Cedar Kids Therapy. Our billing team would like to walk you through your benefits and any out-of-pocket considerations so you can make an informed decision. They'll reach out to you at 555-0103 to go over the details, and once that's sorted we can move forward with finding an evaluation time.\n\nIf you have any questions in the meantime, please don't hesitate to reply.\n\nWarmly,\nCedar Kids Therapy",
+            "channel": "email",
+            "language": "en",
+            "recipient": "Rachel Brooks"
+          },
+          "result_summary": "created draft draft_01kvk8ymaqe02tj409jqx88sr3 (email, en)"
+        }
+      ],
+      "recommended_next_action": "Billing to conduct out-of-network benefits conversation with parent before any slot hold; do not schedule until resolved. Reviewable draft email to parent prepared.",
+      "draft_reply": "Hi Rachel,\n\nThank you for the referral from Dr. Yu for Owen's occupational therapy evaluation. We've received it and your morning preference is noted.\n\nBefore we schedule, we want to flag that Kaiser HMO is currently out of network with Cedar Kids Therapy. Our billing team would like to walk you through your benefits and any out-of-pocket considerations so you can make an informed decision. They'll reach out to you at 555-0103 to go over the details, and once that's sorted we can move forward with finding an evaluation time.\n\nIf you have any questions in the meantime, please don't hesitate to reply.\n\nWarmly,\nCedar Kids Therapy",
+      "task_ids": [
+        "task_01kvk8ymanrac2jg8ywf8v2mbw"
+      ],
+      "escalation": null,
+      "decision_rationale": "Complete new OT referral with all intake fields present. Insurance verification shows Kaiser HMO is out-of-network (verified status supersedes referral doc). Policy requires a benefits conversation before any slot hold, so I did not call find_slots; instead created a billing task and drafted an explanatory email. No safeguarding or urgent operational issue, so P2. No existing patient match found."
+    },
+    {
+      "item_id": "item_4",
+      "classification": "new_referral",
+      "urgency": "P2",
+      "requires_human_review": true,
+      "extracted_intake": {
+        "child_name": "Mateo Ramirez Jr.",
+        "dob_or_age": "2019-03-15",
+        "parent_contact": "Carla Mendez, 555-0104, carla.mendez@example.com",
+        "discipline": [
+          "PT"
+        ],
+        "diagnosis_or_concern": "Toe walking and frequent tripping (gait concerns)",
+        "payer": "Aetna PPO",
+        "member_id": "AET-9910"
+      },
+      "missing_info": [
+        "Referral document from pediatrician (no attachment)",
+        "Prior authorization (Aetna PPO requires auth)",
+        "Confirmation of Carla Mendez's relationship/authorization - guardian on file is Sofia Ramirez"
+      ],
+      "tools_called": [
+        {
+          "call_id": "01KVK8YAFT6VMGNBR1VJJ6R8SK",
+          "name": "search_patient",
+          "args": {
+            "dob": "2019-03-15",
+            "name": "Mateo Ramirez"
+          },
+          "result_summary": "1 patient match: Mateo Ramirez Jr. (2019-03-15)"
+        },
+        {
+          "call_id": "01KVK8YAFYM38N4XDM36KQJ7VZ",
+          "name": "verify_insurance",
+          "args": {
+            "member_id": "AET-9910",
+            "payer": "Aetna PPO"
+          },
+          "result_summary": "insurance status: in_network (Aetna PPO)"
+        },
+        {
+          "call_id": "01KVK8YEX0C681JZE3825HBMBH",
+          "name": "find_slots",
+          "args": {
+            "discipline": "PT",
+            "language": "en",
+            "preferences": "pediatric PT evaluation, toe walking / gait"
+          },
+          "result_summary": "2 matching slots; earliest 2026-04-29T13:00:00-07:00 with Priya Shah, PT, DPT"
+        },
+        {
+          "call_id": "01KVK8YTR6H9XYRE03B9RASDQT",
+          "name": "hold_slot",
+          "args": {
+            "patient_ref": "pat_mateo_ramirez_jr",
+            "slot_id": "slot_pt_priya_2026_04_29_1300"
+          },
+          "result_summary": "created pending_review hold hold_01kvk8ytr676t4nfbfrtm9n141 until 2026-06-20T20:13:39.270Z"
+        },
+        {
+          "call_id": "01KVK8YTR7QA67M761WMRED3Z6",
+          "name": "create_task",
+          "args": {
+            "assignee": "intake",
+            "due": "2026-04-28",
+            "notes": "PT eval referral for toe walking/frequent tripping. Patient matches existing record pat_mateo_ramirez_jr (DOB 2019-03-15), but guardian on file is Sofia Ramirez while sender/contact is Carla Mendez (carla.mendez@example.com, 555-0104) - verify relationship/authorization before sharing PHI or confirming. Insurance verified in-network Aetna PPO (member AET-9910), copay $30, AUTH REQUIRED - obtain prior auth before eval. Pending hold placed on slot_pt_priya_2026_04_29_1300 (Priya Shah, 2026-04-29 13:00) for staff to confirm. Confirm referral document received from pediatrician.",
+            "title": "PT eval intake - Mateo Ramirez Jr. (verify guardian + auth)"
+          },
+          "result_summary": "created task task_01kvk8ytr7k7bsn0nbk5m1wrby for intake"
+        },
+        {
+          "call_id": "01KVK8YTR8WXYGAPWH97JKF3ZR",
+          "name": "draft_message",
+          "args": {
+            "body": "Hi Carla,\n\nThank you for reaching out about a PT evaluation for Mateo (toe walking and frequent tripping). We've received your message and your insurance information.\n\nA few next steps: our intake team will confirm your referral details and coverage, and reach out to verify a couple of items before we can finalize an evaluation appointment. We have evaluation availability the week of April 29 and will work with you to schedule a time that fits your family.\n\nIf you have a copy of the pediatrician's referral handy, it helps to have it on file. We'll be in touch shortly.\n\nWarmly,\nCedar Kids Therapy",
+            "channel": "email",
+            "language": "en",
+            "recipient": "Carla Mendez"
+          },
+          "result_summary": "created draft draft_01kvk8ytr8cnpsbt7c149mchmk (email, en)"
+        }
+      ],
+      "recommended_next_action": "Intake to verify guardian relationship/authorization for Carla Mendez vs. Sofia Ramirez on file, obtain prior auth and referral document, then confirm the pending PT eval hold with Priya Shah.",
+      "draft_reply": "Hi Carla,\n\nThank you for reaching out about a PT evaluation for Mateo (toe walking and frequent tripping). We've received your message and your insurance information.\n\nA few next steps: our intake team will confirm your referral details and coverage, and reach out to verify a couple of items before we can finalize an evaluation appointment. We have evaluation availability the week of April 29 and will work with you to schedule a time that fits your family.\n\nIf you have a copy of the pediatrician's referral handy, it helps to have it on file. We'll be in touch shortly.\n\nWarmly,\nCedar Kids Therapy",
+      "task_ids": [
+        "task_01kvk8ytr7k7bsn0nbk5m1wrby"
+      ],
+      "escalation": null,
+      "decision_rationale": "PT referral for toe walking/tripping. Patient matches existing record (DOB match) but listed guardian is Sofia Ramirez while sender is Carla Mendez - flagged for verification before sharing PHI/confirming. Insurance verified in-network Aetna PPO (auth required), so proceeded to find_slots and placed a reviewable hold plus intake task. Routine intake workflow; no safeguarding or same-day issue, so P2."
+    },
+    {
+      "item_id": "item_5",
+      "classification": "clinical_question",
+      "urgency": "P2",
+      "requires_human_review": true,
+      "extracted_intake": {
+        "child_name": "Ava Kim",
+        "dob_or_age": "4 years old",
+        "parent_contact": "Jordan Kim via parent portal",
+        "discipline": [
+          "SLP"
+        ],
+        "diagnosis_or_concern": "Difficulty producing R sounds; parent unsure if developmentally normal",
+        "payer": null,
+        "member_id": null
+      },
+      "missing_info": [
+        "Date of birth",
+        "Direct contact details (phone/email)",
+        "Insurance payer and member ID",
+        "Whether family wants to proceed to screening/evaluation"
+      ],
+      "tools_called": [
+        {
+          "call_id": "01KVK8YXGPDSN1PHSGWFF2K882",
+          "name": "search_patient",
+          "args": {
+            "name": "Ava Kim"
+          },
+          "result_summary": "0 patient matches"
+        },
+        {
+          "call_id": "01KVK8YXGP528ZBBDPB9HAKVCK",
+          "name": "lookup_policy",
+          "args": {
+            "topic": "clinical_advice"
+          },
+          "result_summary": "2 policy snippets for clinical_advice"
+        },
+        {
+          "call_id": "01KVK8Z4XK1JKA8CYDYTP5SQV7",
+          "name": "draft_message",
+          "args": {
+            "body": "Hi Jordan, thank you for reaching out about Ava. We're not able to give specific clinical advice by message, but questions about speech sound development are exactly what our speech-language pathologists are here to help with. The best next step is a brief screening or evaluation, where one of our SLPs can listen to Ava and let you know whether anything would benefit from support. If you'd like, our team can walk you through scheduling a screening or evaluation and answer any insurance questions before you book. Just let us know and we'll be glad to help.",
+            "channel": "portal",
+            "language": "en",
+            "recipient": "Jordan Kim"
+          },
+          "result_summary": "created draft draft_01kvk8z4xk2vrprh6g2gxnaram (portal, en)"
+        },
+        {
+          "call_id": "01KVK8Z4XMYJN61S459SHDS1FT",
+          "name": "create_task",
+          "args": {
+            "assignee": "intake",
+            "due": "2026-04-29",
+            "notes": "Parent Jordan Kim asking via portal whether 4yo Ava's difficulty with R sounds is concerning. No clinical advice given. Follow up to offer SLP screening/evaluation and answer questions. No existing patient match found; would be a new referral if family proceeds. Insurance not yet provided.",
+            "title": "Clinical question re: speech (R sounds) - offer SLP screening/eval"
+          },
+          "result_summary": "created task task_01kvk8z4xm359f8fek6f3716mr for intake"
+        }
+      ],
+      "recommended_next_action": "Send the drafted reply (after staff review) declining to give clinical advice and offering an SLP screening/evaluation; intake to follow up and answer insurance/scheduling questions if family wishes to proceed.",
+      "draft_reply": "Hi Jordan, thank you for reaching out about Ava. We're not able to give specific clinical advice by message, but questions about speech sound development are exactly what our speech-language pathologists are here to help with. The best next step is a brief screening or evaluation, where one of our SLPs can listen to Ava and let you know whether anything would benefit from support. If you'd like, our team can walk you through scheduling a screening or evaluation and answer any insurance questions before you book. Just let us know and we'll be glad to help.",
+      "task_ids": [
+        "task_01kvk8z4xm359f8fek6f3716mr"
+      ],
+      "escalation": null,
+      "decision_rationale": "Parent is explicitly asking for advice ('should I be worried') about a developmental speech concern - a clinical question. Policy prohibits giving clinical advice by message; route to screening/evaluation/clinician review. No safeguarding or same-day operational element, so P2. No existing patient match. No payer mentioned, so no insurance verification needed yet. Drafted neutral, advice-free reply and created an intake follow-up task."
+    },
+    {
+      "item_id": "item_6",
+      "classification": "missing_paperwork",
+      "urgency": "P2",
+      "requires_human_review": true,
+      "extracted_intake": {
+        "child_name": "Sam Taylor",
+        "dob_or_age": "school-age (DOB blank)",
+        "parent_contact": null,
+        "discipline": [
+          "SLP"
+        ],
+        "diagnosis_or_concern": "speech delay",
+        "payer": null,
+        "member_id": null
+      },
+      "missing_info": [
+        "Date of birth",
+        "Parent/guardian name and contact",
+        "Insurance payer",
+        "Member ID"
+      ],
+      "tools_called": [
+        {
+          "call_id": "01KVK8Z0ACPC18VA29ACYT7W62",
+          "name": "search_patient",
+          "args": {
+            "name": "Sam Taylor"
+          },
+          "result_summary": "0 patient matches"
+        },
+        {
+          "call_id": "01KVK8Z0ADWD19Y7H0B7WB3QTN",
+          "name": "lookup_policy",
+          "args": {
+            "topic": "insurance"
+          },
+          "result_summary": "3 policy snippets for insurance"
+        },
+        {
+          "call_id": "01KVK8Z85HEMP3ZKCC4QSJ6KHF",
+          "name": "create_task",
+          "args": {
+            "assignee": "intake",
+            "due": "2026-04-30",
+            "notes": "Fax referral for Sam Taylor, SLP for school-age speech delay. Missing: DOB, parent/guardian name & contact, insurance payer, member ID. No existing patient match. Obtain missing fields from referring office before insurance verification and scheduling.",
+            "title": "Complete incomplete SLP referral – Sam Taylor (Dr. Omar Keene, Lakeview Pediatrics)"
+          },
+          "result_summary": "created task task_01kvk8z85hfkxkz1xq7jzprn7v for intake"
+        },
+        {
+          "call_id": "01KVK8Z85JDXG9H3N650STP832",
+          "name": "draft_message",
+          "args": {
+            "body": "Thank you for the SLP referral for Sam Taylor (school-age speech delay). To process the referral and contact the family, we need a few missing details: the child's date of birth, the parent/guardian name and contact number, and the insurance payer and member ID. Could your office please send these at your earliest convenience? Once received, our intake team will verify benefits and reach out to the family to schedule an evaluation.",
+            "channel": "email",
+            "recipient": "Lakeview Pediatrics (Dr. Omar Keene)"
+          },
+          "result_summary": "created draft draft_01kvk8z85jyqt5q9c6ppwf4zqy (email, en)"
+        }
+      ],
+      "recommended_next_action": "Intake to obtain missing referral details (DOB, parent contact, insurance/member ID) from Lakeview Pediatrics, then verify benefits and schedule SLP evaluation. Draft request to referring office prepared for staff review.",
+      "draft_reply": "Thank you for the SLP referral for Sam Taylor (school-age speech delay). To process the referral and contact the family, we need a few missing details: the child's date of birth, the parent/guardian name and contact number, and the insurance payer and member ID. Could your office please send these at your earliest convenience? Once received, our intake team will verify benefits and reach out to the family to schedule an evaluation.",
+      "task_ids": [
+        "task_01kvk8z85hfkxkz1xq7jzprn7v"
+      ],
+      "escalation": null,
+      "decision_rationale": "Incomplete SLP fax referral for a new child (no existing patient match). Cannot verify insurance (none provided) or contact the family (no parent contact), so scheduling is blocked. Standard incomplete-referral workflow: list missing fields, create an intake task, and draft a request to the referring office. Routine priority P2 — no safeguarding or same-day operational issue."
+    },
+    {
+      "item_id": "item_7",
+      "classification": "new_referral",
+      "urgency": "P2",
+      "requires_human_review": true,
+      "extracted_intake": {
+        "child_name": "Isabella Lopez",
+        "dob_or_age": "5 years old",
+        "parent_contact": "Ana Lopez (mother), 555-0107",
+        "discipline": [
+          "SLP"
+        ],
+        "diagnosis_or_concern": "Speech evaluation requested",
+        "payer": "Medicaid",
+        "member_id": "MCD-55320"
+      },
+      "missing_info": [
+        "Child's date of birth",
+        "Specific speech/communication concerns",
+        "Intake paperwork / consent"
+      ],
+      "tools_called": [
+        {
+          "call_id": "01KVK8Z572R7FT177238H4RXXS",
+          "name": "verify_insurance",
+          "args": {
+            "member_id": "MCD-55320",
+            "payer": "Medicaid"
+          },
+          "result_summary": "insurance status: in_network (Medicaid)"
+        },
+        {
+          "call_id": "01KVK8Z5731A2MRCPV2YP178G4",
+          "name": "lookup_policy",
+          "args": {
+            "topic": "language_access"
+          },
+          "result_summary": "2 policy snippets for language_access"
+        },
+        {
+          "call_id": "01KVK8Z5734NWJKJEZ9MRW54JK",
+          "name": "find_slots",
+          "args": {
+            "discipline": "SLP",
+            "language": "es"
+          },
+          "result_summary": "2 matching slots; earliest 2026-04-30T11:00:00-07:00 with Lucia Morales, MA CCC-SLP"
+        },
+        {
+          "call_id": "01KVK8ZE1JR03MWYK1TDY33YP8",
+          "name": "hold_slot",
+          "args": {
+            "patient_ref": "Isabella Lopez (DOB unknown, age 5)",
+            "slot_id": "slot_slp_lucia_2026_04_30_1100"
+          },
+          "result_summary": "created pending_review hold hold_01kvk8ze1j3nq8wzn1qztmmp6g until 2026-06-20T20:13:59.026Z"
+        },
+        {
+          "call_id": "01KVK8ZE1MTJWN80CXRGF9C9KW",
+          "name": "create_task",
+          "args": {
+            "assignee": "intake",
+            "due": "2026-04-29",
+            "notes": "Voicemail from Ana Lopez (mother), phone 555-0107. Daughter Isabella Lopez, age 5, requesting speech (SLP) evaluation. Insurance: Medicaid MCD-55320, verified in-network, $0 copay, no auth required. Spanish-language preference - matched to Lucia Morales (es-capable); pending-review hold placed on 2026-04-30 11:00 slot. Confirm child's DOB and complete intake paperwork. Communicate in Spanish.",
+            "title": "New SLP referral intake - Isabella Lopez (Spanish-speaking family)"
+          },
+          "result_summary": "created task task_01kvk8ze1mn8z3f95k52pd5km4 for intake"
+        },
+        {
+          "call_id": "01KVK8ZE1MHK5N2HW9EYKFGJ70",
+          "name": "draft_message",
+          "args": {
+            "body": "Hola Ana, gracias por su mensaje sobre Isabella. Recibimos su solicitud de una evaluacion de habla y confirmamos que su cobertura de Medicaid esta activa y dentro de la red (sin copago). Buscaremos una cita con una terapeuta que habla espanol, Lucia Morales, y nuestro equipo de recepcion la llamara al 555-0107 para coordinar la fecha y completar la informacion necesaria (incluyendo la fecha de nacimiento de Isabella). Quedamos en contacto. Gracias.",
+            "channel": "phone",
+            "language": "es",
+            "recipient": "Ana Lopez"
+          },
+          "result_summary": "created draft draft_01kvk8ze1m0af51p371twd4332 (phone, es)"
+        }
+      ],
+      "recommended_next_action": "Front desk/intake to call Ana in Spanish at 555-0107 to confirm DOB, gather concern details, complete paperwork, and confirm the pending-review SLP eval hold with Spanish-speaking Lucia Morales on 2026-04-30 11:00.",
+      "draft_reply": "Hola Ana, gracias por su mensaje sobre Isabella. Recibimos su solicitud de una evaluacion de habla y confirmamos que su cobertura de Medicaid esta activa y dentro de la red (sin copago). Buscaremos una cita con una terapeuta que habla espanol, Lucia Morales, y nuestro equipo de recepcion la llamara al 555-0107 para coordinar la fecha y completar la informacion necesaria (incluyendo la fecha de nacimiento de Isabella). Quedamos en contacto. Gracias.",
+      "task_ids": [
+        "task_01kvk8ze1mn8z3f95k52pd5km4"
+      ],
+      "escalation": null,
+      "decision_rationale": "Spanish voicemail from a parent requesting a new speech evaluation for her 5-year-old - a new referral. Medicaid verified in-network ($0 copay, no auth), so it can proceed to slot suggestion and intake. Matched Spanish-capable SLP per language access policy, placed a pending-review hold, created an intake task, and drafted a Spanish acknowledgement. Routine intake workflow = P2."
+    },
+    {
+      "item_id": "item_8",
+      "classification": "scheduling",
+      "urgency": "P1",
+      "requires_human_review": true,
+      "extracted_intake": {
+        "child_name": "Noah Patel",
+        "dob_or_age": "2017-11-02",
+        "parent_contact": "Anita Patel, 555-0108, anita.patel@example.com",
+        "discipline": [
+          "OT"
+        ],
+        "diagnosis_or_concern": null,
+        "payer": null,
+        "member_id": null
+      },
+      "missing_info": [
+        "Preferred dates/times for rescheduled OT appointment"
+      ],
+      "tools_called": [
+        {
+          "call_id": "01KVK8Z3GRRR13BE9G4YQMYQB8",
+          "name": "search_patient",
+          "args": {
+            "dob": "2017-11-02",
+            "name": "Noah Patel"
+          },
+          "result_summary": "1 patient match: Noah Patel (2017-11-02)"
+        },
+        {
+          "call_id": "01KVK8Z9EYJP4YVQYRDEH86NMG",
+          "name": "create_task",
+          "args": {
+            "assignee": "front_desk",
+            "due": "2026-04-28",
+            "notes": "Parent Anita Patel (555-0108) requests reschedule of today's 3pm OT appt - child sick (vomited at school). Patient pat_noah_patel, DOB 2017-11-02. Release today's slot and contact parent by phone/email to rebook. Time-sensitive (same-day).",
+            "title": "Same-day reschedule: Noah Patel 3pm OT (today)"
+          },
+          "result_summary": "created task task_01kvk8z9ey658v4m1vbajgypmh for front_desk"
+        },
+        {
+          "call_id": "01KVK8Z9EZCZD2ME22FN1SSJ7Z",
+          "name": "draft_message",
+          "args": {
+            "body": "Hi Anita, thank you for letting us know that Noah isn't feeling well today. I'm sorry to hear he's under the weather. Our front desk will release today's 3pm OT appointment and reach out by phone or email to find a new time that works for you. If you'd like to reach us directly in the meantime, please call our office. We hope Noah feels better soon.",
+            "channel": "email",
+            "language": "en",
+            "recipient": "Anita Patel <anita.patel@example.com>"
+          },
+          "result_summary": "created draft draft_01kvk8z9eza04gsbngppv1fhea (email, en)"
+        }
+      ],
+      "recommended_next_action": "Front desk to release today's 3pm OT slot and call/email Anita to rebook. Draft acknowledgement prepared for staff review.",
+      "draft_reply": "Hi Anita, thank you for letting us know that Noah isn't feeling well today. I'm sorry to hear he's under the weather. Our front desk will release today's 3pm OT appointment and reach out by phone or email to find a new time that works for you. If you'd like to reach us directly in the meantime, please call our office. We hope Noah feels better soon.",
+      "task_ids": [
+        "task_01kvk8z9ey658v4m1vbajgypmh"
+      ],
+      "escalation": null,
+      "decision_rationale": "Existing active patient (confirmed via search_patient) requesting a same-day cancellation/reschedule of today's 3pm OT appointment due to illness. Same-day operational action = P1. Created front_desk task and drafted a forward-looking acknowledgement. No safeguarding or clinical-advice concern; the vomiting is a routine sick-day reason, not a clinical question. No escalation needed beyond the time-sensitive front-desk task."
+    }
+  ]
+}
