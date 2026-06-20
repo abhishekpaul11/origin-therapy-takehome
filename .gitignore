@@ -8,3 +8,6 @@ _internal/
 .env.*
 !.env.example
 *.log
+.idea/
+.vscode/
+.DS_Store
